@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Petition Page</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #1f4e79;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .counter {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background: #1f4e79;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #163a5c;
+    }
+
+    .signatures {
+      margin-top: 20px;
+    }
+
+    .signature {
+      background: #f9fafb;
+      padding: 15px;
+      border-left: 4px solid #1f4e79;
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+
+    .signature strong {
+      color: #1f4e79;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Save Our Community Park</h1>
+
+    <p class="description">
+      We are asking local officials to protect and improve our community park
+      for future generations. Sign below to support this petition.
+    </p>
+
+    <div class="counter">
+      Signatures: <span id="signatureCount">0</span>
+    </div>
+
+    <form id="petitionForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+
+      <textarea
+        id="message"
+        rows="4"
+        placeholder="Why are you signing this petition?"
+      ></textarea>
+
+      <button type="submit">Sign Petition</button>
+    </form>
+
+    <div class="signatures" id="signatureList">
+      <h2>Supporters</h2>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("petitionForm");
+    const signatureList = document.getElementById("signatureList");
+    const signatureCount = document.getElementById("signatureCount");
+
+    let count = 0;
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const message = document.getElementById("message").value;
+
+      const signatureDiv = document.createElement("div");
+      signatureDiv.classList.add("signature");
+
+      signatureDiv.innerHTML = `
+        <strong>${name}</strong>
+        <p>${message}</p>
+      `;
+
+      signatureList.appendChild(signatureDiv);
+
+      count++;
+      signatureCount.textContent = count;
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
